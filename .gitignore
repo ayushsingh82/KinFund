@@ -1,0 +1,10 @@
+# secrets and local state
+.env
+*.key
+data.json
+data.json.tmp
+testnet/nodes/
+testnet/release/
+node_modules/
+*.log
+__pycache__/
