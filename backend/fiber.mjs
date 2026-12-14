@@ -1,14 +1,14 @@
 import { readFileSync, existsSync } from "node:fs";
 // Thin JSON-RPC client for the local fnn nodes, plus token definitions.
 export const NODES = {
-  family: "http://127.0.0.1:8237",
-  "relative-a": "http://127.0.0.1:8247",
-  "relative-b": "http://127.0.0.1:8257",
+  family: process.env.FAMILY_RPC ?? "http://127.0.0.1:8237",
+  "relative-a": process.env.RELATIVE_A_RPC ?? "http://127.0.0.1:8247",
+  "relative-b": process.env.RELATIVE_B_RPC ?? "http://127.0.0.1:8257",
 };
 
 // usd is a fixed DEMO rate (mocked). RUSD uses 8 decimals (checked on the testnet explorer, 2026-12-14).
 export const TOKENS = {
-  CKB: { decimals: 8, usd: 0.005, max: 100, script: null },
+  CKB: { decimals: 8, usd: Number(process.env.CKB_USD ?? 0.005), max: 100, script: null },
   RUSD: {
     decimals: 8,
     usd: 1,
@@ -35,7 +35,7 @@ export async function rpc(node, method, params) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: params ? [params] : [] }),
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(20_000),
   });
   const out = await res.json();
   if (out.error) throw new Error(`${node} ${method}: ${out.error.message}`);
