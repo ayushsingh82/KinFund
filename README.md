@@ -1,20 +1,28 @@
-# Family chip-in
+# Kinfund
 
-Relatives in different countries pay toward one bill at home, such as a school or hospital fee.
-Each pledge is a hold payment on [Fiber Network](https://www.fiber.world) (Nervos CKB): released to the
-family when the goal is reached, refunded otherwise.
+Relatives in different countries pay toward one bill at home, such as a school or hospital fee, each in the token they already hold.
+Every pledge is a hold payment on [Fiber Network](https://www.fiber.world) (Nervos CKB). If the goal is reached in time, all payments are
+released to the family. If not, all of them are returned.
 
 Built for the Nervos "Show Me the Use Case" hackathon. **Work in progress, testnet only.**
 
-## Here so far
-- Scripts to run three local testnet nodes and fund them with test CKB
-- A small Fiber JSON-RPC client with token definitions
-- A test of hold payments: one released, one refunded
+## What works
+- `testnet/`: scripts to set up, start and fund three local Fiber testnet nodes (family, relative-a, relative-b), open channels in CKB and a test dollar token (TUSD), and top them up
+- `backend/`: a small HTTP API for all-or-nothing campaigns, with storage that survives restarts, offline tests and an end-to-end check against the testnet
+- Mixed-token pots: a pot can collect CKB and TUSD together. Fiber does not swap tokens, so the family receives what each relative paid
 
-## Setup
-1. Download [fnn v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) into `testnet/release/`.
-2. For `family`, `relative-a` and `relative-b`, create `testnet/nodes/<name>/` with a copy of the release's
-   testnet `config.yml` and a new private key (hex) in `ckb/key`.
-3. Give each node its own local ports: RPC 8237, 8247, 8257 and P2P 8238, 8248, 8258.
-4. Put `FIBER_SECRET_KEY_PASSWORD=<your password>` in `testnet/.env`.
-5. `./testnet/start-nodes.sh`, then from `testnet/`: `python3 fund.py`, wait for the funds, `python3 hold_test.py`.
+A web UI is in progress and is not in this repository yet.
+
+## Run it
+1. `./testnet/setup.sh` downloads `fnn` v0.10.1 and creates the node folders (macOS arm64 and Linux).
+2. Put `FIBER_SECRET_KEY_PASSWORD=<your password>` in `testnet/.env`.
+3. `./testnet/start-nodes.sh`, then from `testnet/`: `python3 fund.py`, wait for the funds, `python3 hold_test.py`.
+4. `cd backend && node server.mjs`, then `python3 demo.py` for a full check.
+
+Details, API and limits: [backend/README.md](backend/README.md). Hosting notes: [DEPLOY.md](DEPLOY.md).
+
+## Honest limits
+- The app holds the keys that release or refund each payment, so users trust it.
+- Exchange rates are fixed demo values.
+- Cash-out to local currency is not built.
+- RUSD is not tested. TUSD is our own stand-in token.
