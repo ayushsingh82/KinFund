@@ -9,3 +9,4 @@ node_modules/
 *.log
 __pycache__/
 .demo-key
+*.tsbuildinfo
