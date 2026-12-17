@@ -10,3 +10,6 @@ node_modules/
 __pycache__/
 .demo-key
 *.tsbuildinfo
+
+# demo videos live outside git
+*.mp4

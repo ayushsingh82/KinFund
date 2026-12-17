@@ -5,7 +5,7 @@ Show Me the Use Case: Fiber Network Product Hackathon. Testnet only.
 | | |
 |---|---|
 | Hosted demo | https://kinfund-fibre.vercel.app/ |
-| Demo video | TODO: paste the public link here |
+| Demo video | https://youtu.be/aj9T-f7pM8Q |
 | Repo | https://github.com/ayushsingh82/KinFund (private; judges need access) |
 
 ## 1. Project pitch

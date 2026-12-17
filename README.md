@@ -1,4 +1,6 @@
-# Kinfund
+<p align="center"><img src="frontend/public/logo.svg" width="120" alt="Kinfund logo"></p>
+
+<h1 align="center">Kinfund</h1>
 
 Relatives in different countries pay toward one bill at home, such as a school or hospital fee, each in the token they already hold.
 Every pledge is a hold payment on [Fiber Network](https://www.fiber.world) (Nervos CKB). If the goal is reached in time, all payments are
@@ -6,7 +8,7 @@ released to the family. If not, all of them are returned.
 
 Built for the Nervos "Show Me the Use Case" hackathon. **Work in progress, testnet only.**
 
-Hosted demo: https://kinfund-fibre.vercel.app/ · Submission notes and testing steps: [SUBMISSION.md](SUBMISSION.md)
+Hosted demo: https://kinfund-fibre.vercel.app/ · Demo video: https://youtu.be/aj9T-f7pM8Q · Submission notes and testing steps: [SUBMISSION.md](SUBMISSION.md)
 
 ## What works
 - `testnet/`: scripts to set up, start and fund three local Fiber testnet nodes (family, relative-a, relative-b), open channels in CKB and a test dollar token (TUSD), and top them up
