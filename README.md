@@ -19,6 +19,16 @@ Hosted demo: https://kinfund-fibre.vercel.app/ · Demo video: https://youtu.be/a
 
 Last full run (17 Dec 2026, testnet, through the web app's `/api`): a $3 pot took 200 CKB from relative-a and 2 TUSD from relative-b, reached its goal, and released. The family received both.
 
+## Hosted demo
+- **Frontend:** Vercel, project root `frontend`, framework Next.js. Needs one environment variable, `BACKEND`, set to the public address of the backend (no trailing slash). It is baked in at build time, so redeploy after changing it.
+- **Backend and the three Fiber nodes:** they are long-running processes, so they cannot run on Vercel. For the hackathon they run on the developer's laptop, and a Cloudflare quick tunnel gives the backend a public HTTPS address:
+  1. `./testnet/start-nodes.sh`
+  2. `cd backend && PORT=3001 TRUST_PROXY=1 node server.mjs`
+  3. `cloudflared tunnel --url http://127.0.0.1:3001`, then set `BACKEND` in Vercel to the address it prints and redeploy.
+- Node RPC ports (8237, 8247, 8257) are never exposed. Only the backend is.
+- **This is temporary.** The demo works only while that laptop is on, and a quick tunnel's address changes when it restarts. If the page shows the nodes as offline, the laptop is off. A proper server setup is in [DEPLOY.md](DEPLOY.md).
+- The demo payer needs the demo key. It is given to judges with the submission, not stored in this repo.
+
 ## Run it
 1. `./testnet/setup.sh` downloads `fnn` v0.10.1 and creates the node folders (macOS arm64 and Linux).
 2. Put `FIBER_SECRET_KEY_PASSWORD=<your password>` in `testnet/.env`.
@@ -34,3 +44,4 @@ Details, API and limits: [backend/README.md](backend/README.md). Hosting notes: 
 - Exchange rates are fixed demo values.
 - Cash-out to local currency is not built.
 - RUSD is not tested. TUSD is our own stand-in token.
+- The hosted demo runs from a laptop through a temporary tunnel, so it can be offline.

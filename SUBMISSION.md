@@ -31,6 +31,8 @@ Show Me the Use Case: Fiber Network Product Hackathon. Testnet only.
 
 Desktop browser. Open https://kinfund-fibre.vercel.app/.
 
+How it is hosted: the web app is on Vercel. The backend and the three Fiber nodes run on the developer's laptop behind a temporary Cloudflare tunnel (nodes' RPC ports are not exposed). If the page shows the nodes as offline, the laptop is off: tell us and we will start it. See `DEPLOY.md`.
+
 1. **Check the backend.** The top right should say "3 of 3 nodes online". If it does not, the nodes are offline: tell us and we will start them.
 2. **Open a pot.** Click "New pot". Enter what it is for, who receives it, a goal (for example $3) and a time (for example 10 minutes). Click "Open the pot".
 3. **Chip in.** On the pot page choose CKB or TUSD, enter an amount (max 100 CKB or 20 TUSD per pledge), and click "Get my invoice". The invoice is a real Fiber testnet invoice.
@@ -56,6 +58,7 @@ Repo run instructions are in `README.md`.
 - The app holds the keys that release or refund each payment, so users trust it.
 - Relatives' nodes run on our server; the demo payer pays on their behalf.
 - Cash-out to local currency is not built. There are no user accounts.
+- The hosted demo depends on a laptop and a temporary tunnel, so it can be offline.
 
 **Progress since Quest 2:** TODO (write what changed since your Quest 2 submission).
 

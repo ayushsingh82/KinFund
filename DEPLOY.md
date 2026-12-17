@@ -42,3 +42,10 @@ Keep node RPC ports 8237, 8247 and 8257 closed: anyone who reaches them controls
 | `DATA_FILE` | `backend/data.json` | back it up: it holds the preimages |
 | `CKB_USD` | 0.005 | demo exchange rate |
 | `FAMILY_RPC`, `RELATIVE_A_RPC`, `RELATIVE_B_RPC` | local ports | node addresses |
+
+## Hackathon setup actually used (temporary)
+Not the server setup above. The nodes and backend ran on a laptop:
+1. Frontend on Vercel: root directory `frontend`, env `BACKEND=<public backend address>`, redeploy after any change. Vercel cannot host the nodes or the backend.
+2. `./testnet/start-nodes.sh`, then `cd backend && PORT=3001 TRUST_PROXY=1 node server.mjs`.
+3. `cloudflared tunnel --url http://127.0.0.1:3001` prints a `trycloudflare.com` address. Put it in `BACKEND`.
+4. The address changes whenever the tunnel restarts, and the demo is down whenever the laptop sleeps. Use the server setup above for anything longer-lived.
