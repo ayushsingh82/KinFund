@@ -8,10 +8,10 @@ Built for the Nervos "Show Me the Use Case" hackathon. **Work in progress, testn
 
 ## What works
 - `testnet/`: scripts to set up, start and fund three local Fiber testnet nodes (family, relative-a, relative-b), open channels in CKB and a test dollar token (TUSD), and top them up
-- `backend/`: a small HTTP API for all-or-nothing campaigns, with storage that survives restarts, offline tests and an end-to-end check against the testnet
+- `backend/`: a small HTTP API for all-or-nothing campaigns, with storage that survives restarts, 7 offline tests and an end-to-end check against the testnet (`demo.py`: release, cancel, expiry and bad input all pass)
+- `frontend/`: Next.js web app (landing page, dashboard, new pot, pot page with pledges, channels view). It forwards `/api/*` to the backend, so no CORS setup is needed
+- `ui/`: a smaller dependency-free version of the same screens (`node ui/serve.mjs`)
 - Mixed-token pots: a pot can collect CKB and TUSD together. Fiber does not swap tokens, so the family receives what each relative paid
-
-A web UI is in progress and is not in this repository yet.
 
 ## Run it
 1. `./testnet/setup.sh` downloads `fnn` v0.10.1 and creates the node folders (macOS arm64 and Linux).
