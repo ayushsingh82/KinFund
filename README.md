@@ -6,6 +6,8 @@ released to the family. If not, all of them are returned.
 
 Built for the Nervos "Show Me the Use Case" hackathon. **Work in progress, testnet only.**
 
+Hosted demo: https://kinfund-fibre.vercel.app/ · Submission notes and testing steps: [SUBMISSION.md](SUBMISSION.md)
+
 ## What works
 - `testnet/`: scripts to set up, start and fund three local Fiber testnet nodes (family, relative-a, relative-b), open channels in CKB and a test dollar token (TUSD), and top them up
 - `backend/`: a small HTTP API for all-or-nothing campaigns, with storage that survives restarts, 7 offline tests and an end-to-end check against the testnet (`demo.py`: release, cancel, expiry and bad input all pass)
