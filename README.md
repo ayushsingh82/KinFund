@@ -18,8 +18,10 @@ Last full run (17 Dec 2026, testnet, through the web app's `/api`): a $3 pot too
 ## Run it
 1. `./testnet/setup.sh` downloads `fnn` v0.10.1 and creates the node folders (macOS arm64 and Linux).
 2. Put `FIBER_SECRET_KEY_PASSWORD=<your password>` in `testnet/.env`.
-3. `./testnet/start-nodes.sh`, then from `testnet/`: `python3 fund.py`, wait for the funds, `python3 hold_test.py`.
-4. `cd backend && node server.mjs`, then `python3 demo.py` for a full check.
+3. `./testnet/start-nodes.sh` (leave running), then once from `testnet/`: `python3 fund.py`, wait for the funds, `python3 hold_test.py`. Token channels: see [backend/README.md](backend/README.md).
+4. `cd backend && node server.mjs` (port 3000, leave running), then `python3 demo.py` for a full check.
+5. `cd frontend && npm install && npm run build && npm start` and open http://127.0.0.1:4173. If the backend is not on port 3000, put `BACKEND=http://127.0.0.1:<port>` in `frontend/.env.local`.
+6. To pay from a demo node in the web app, paste the contents of `backend/.demo-key` under "Demo key" on a pot page.
 
 Details, API and limits: [backend/README.md](backend/README.md). Hosting notes: [DEPLOY.md](DEPLOY.md).
 
