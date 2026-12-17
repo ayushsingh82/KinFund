@@ -13,6 +13,8 @@ Built for the Nervos "Show Me the Use Case" hackathon. **Work in progress, testn
 - `ui/`: a smaller dependency-free version of the same screens (`node ui/serve.mjs`)
 - Mixed-token pots: a pot can collect CKB and TUSD together. Fiber does not swap tokens, so the family receives what each relative paid
 
+Last full run (17 Dec 2026, testnet, through the web app's `/api`): a $3 pot took 200 CKB from relative-a and 2 TUSD from relative-b, reached its goal, and released. The family received both.
+
 ## Run it
 1. `./testnet/setup.sh` downloads `fnn` v0.10.1 and creates the node folders (macOS arm64 and Linux).
 2. Put `FIBER_SECRET_KEY_PASSWORD=<your password>` in `testnet/.env`.
