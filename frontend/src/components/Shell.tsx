@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Health } from "@/lib/api";
 import { usePoll } from "@/lib/usePoll";
-import { HomeIcon, LinkIcon, PlusIcon } from "./icons";
+import { BookIcon, HomeIcon, LinkIcon, PlusIcon, PulseIcon } from "./icons";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", Icon: HomeIcon },
   { href: "/new", label: "New pot", Icon: PlusIcon },
+  { href: "/activity", label: "Activity", Icon: PulseIcon },
   { href: "/channels", label: "Channels", Icon: LinkIcon },
+  { href: "/guide", label: "How it works", Icon: BookIcon },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {
