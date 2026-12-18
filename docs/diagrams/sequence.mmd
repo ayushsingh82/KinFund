@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    participant R as Relative (browser)
+    participant B as Kinfund backend
+    participant F as Family node
+    participant N as Relative node
+
+    rect rgb(157, 196, 245)
+    Note over R,B: Open a pot
+    R->>B: POST /campaigns (title, goal, deadline)
+    B-->>R: pot id + organiser key
+    end
+
+    rect rgb(255, 202, 220)
+    Note over R,F: Chip in
+    R->>B: POST /pledges (name, token, amount)
+    B->>F: new_invoice (hold, payment hash, token)
+    F-->>B: invoice
+    B-->>R: Fiber invoice
+    R->>N: pay the invoice
+    N->>F: send_payment (held, not settled)
+    end
+
+    rect rgb(200, 235, 207)
+    Note over B,F: Goal met in time
+    B->>F: settle_invoice (reveal secret)
+    F-->>N: payments settle. Family is paid
+    end
+
+    rect rgb(255, 208, 201)
+    Note over B,F: Goal missed or cancelled
+    B->>F: cancel_invoice
+    F-->>N: payments return to each relative
+    end

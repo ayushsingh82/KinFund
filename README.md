@@ -50,101 +50,21 @@ Kinfund turns that into one shared pot with one rule: **all in, or all back.**
 
 ## How it works
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant R as Relative (browser)
-    participant B as Kinfund backend
-    participant F as Family node
-    participant N as Relative node
+![Pledge lifecycle: open a pot, chip in, release or refund](docs/diagrams/sequence.png)
 
-    rect rgb(157, 196, 245)
-    Note over R,B: Open a pot
-    R->>B: POST /campaigns (title, goal, deadline)
-    B-->>R: pot id + organiser key
-    end
-
-    rect rgb(255, 202, 220)
-    Note over R,F: Chip in
-    R->>B: POST /pledges (name, token, amount)
-    B->>F: new_invoice (hold, payment hash, token)
-    F-->>B: invoice
-    B-->>R: Fiber invoice
-    R->>N: pay the invoice
-    N->>F: send_payment (held, not settled)
-    end
-
-    rect rgb(200, 235, 207)
-    Note over B,F: Goal met in time
-    B->>F: settle_invoice (reveal secret)
-    F-->>N: payments settle. Family is paid
-    end
-
-    rect rgb(255, 208, 201)
-    Note over B,F: Goal missed or cancelled
-    B->>F: cancel_invoice
-    F-->>N: payments return to each relative
-    end
-```
+<sub>Diagram source: [`docs/diagrams/sequence.mmd`](docs/diagrams/sequence.mmd)</sub>
 
 A pot moves through three states:
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> Open: pot created
-    Open --> Released: goal reached in time
-    Open --> Refunded: deadline passes
-    Open --> Refunded: organiser cancels
-    Released --> [*]
-    Refunded --> [*]
+![A pot moves from Open to Released or Refunded](docs/diagrams/states.png)
 
-    classDef open fill:#fbe74e,stroke:#0f0f0f,color:#0f0f0f
-    classDef done fill:#05c92f,stroke:#0f0f0f,color:#0f0f0f
-    classDef back fill:#ffcadc,stroke:#0f0f0f,color:#0f0f0f
-    class Open open
-    class Released done
-    class Refunded back
-```
+<sub>Diagram source: [`docs/diagrams/states.mmd`](docs/diagrams/states.mmd)</sub>
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Client["Browser"]
-        UI["<b>Kinfund web app</b><br/>Next.js · Vercel<br/>pots, pledges, channels"]
-    end
+![Kinfund architecture: browser, backend, Fiber nodes, CKB testnet](docs/diagrams/architecture.png)
 
-    subgraph Host["Backend host"]
-        API["<b>Kinfund backend</b><br/>Node.js HTTP API<br/>campaign rules · storage"]
-        subgraph Nodes["Fiber nodes · fnn v0.10.1"]
-            F["<b>Family node</b><br/>receives"]
-            A["<b>Relative A</b><br/>pays"]
-            B["<b>Relative B</b><br/>pays"]
-        end
-    end
-
-    CKB[("<b>CKB testnet</b><br/>channels settle on-chain")]
-
-    UI -->|"/api proxy (HTTPS)"| API
-    API -->|"JSON-RPC, localhost only"| F
-    API -->|"JSON-RPC, localhost only"| A
-    API -->|"JSON-RPC, localhost only"| B
-    A ==>|"hold payment · CKB, TUSD"| F
-    B ==>|"hold payment · CKB, TUSD"| F
-    F --- CKB
-    A --- CKB
-    B --- CKB
-
-    classDef ui fill:#9dc4f5,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
-    classDef api fill:#c8ebcf,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
-    classDef node fill:#fbe74e,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
-    classDef chain fill:#ffcadc,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
-    class UI ui
-    class API api
-    class F,A,B node
-    class CKB chain
-```
+<sub>Diagram source: [`docs/diagrams/architecture.mmd`](docs/diagrams/architecture.mmd)</sub>
 
 | Part | Folder | What it does |
 |---|---|---|
@@ -192,18 +112,22 @@ Details, API and limits: [backend/README.md](backend/README.md). Hosting notes: 
 - **This is temporary.** The demo works only while that laptop is on, and a quick tunnel's address changes when it restarts. If the page shows the nodes as offline, the laptop is off. A proper server setup is in [DEPLOY.md](DEPLOY.md).
 - The demo payer needs the demo key. It is given to judges with the submission, not stored in this repo.
 
-## Honest limits
+## Contributing
 
-- The app holds the keys that release or refund each payment, so users trust it.
-- Relatives' nodes run on our server; in the demo we pay on their behalf.
-- Exchange rates are fixed demo values.
-- Cash-out to local currency is not built, and there are no user accounts.
-- RUSD is not tested. TUSD is our own stand-in token.
-- The hosted demo runs from a laptop through a temporary tunnel, so it can be offline.
+Issues and pull requests are welcome. Run `cd backend && node --test` and `cd frontend && npm run typecheck` before opening one.
 
-## What's next
+## License
 
-- Real RUSD channels once the faucet claim works.
-- Relatives pay from their own node or wallet, not a demo payer.
-- Cash-out to local currency.
-- Always-on hosted nodes.
+Released under the [MIT License](LICENSE).
+
+---
+
+<p align="center"><img src="frontend/public/logo.svg" width="48" alt=""></p>
+<p align="center"><b>Kinfund</b> · Many hands. Many tokens. One goal.</p>
+<p align="center">
+  <a href="https://kinfund-fibre.vercel.app/">Hosted demo</a> ·
+  <a href="https://youtu.be/aj9T-f7pM8Q">Demo video</a> ·
+  <a href="https://github.com/ayushsingh82/KinFund">Source</a> ·
+  <a href="https://www.fiber.world">Fiber Network</a>
+</p>
+<p align="center"><sub>© 2026 ayushsingh82 · MIT License · Built on Fiber Network, CKB testnet</sub></p>

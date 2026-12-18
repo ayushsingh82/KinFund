@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Client["Browser"]
+        UI["<b>Kinfund web app</b><br/>Next.js · Vercel<br/>pots, pledges, channels"]
+    end
+
+    subgraph Host["Backend host"]
+        API["<b>Kinfund backend</b><br/>Node.js HTTP API<br/>campaign rules · storage"]
+        subgraph Nodes["Fiber nodes · fnn v0.10.1"]
+            F["<b>Family node</b><br/>receives"]
+            A["<b>Relative A</b><br/>pays"]
+            B["<b>Relative B</b><br/>pays"]
+        end
+    end
+
+    CKB[("<b>CKB testnet</b><br/>channels settle on-chain")]
+
+    UI -->|"/api proxy (HTTPS)"| API
+    API -->|"JSON-RPC, localhost only"| F
+    API -->|"JSON-RPC, localhost only"| A
+    API -->|"JSON-RPC, localhost only"| B
+    A ==>|"hold payment · CKB, TUSD"| F
+    B ==>|"hold payment · CKB, TUSD"| F
+    F --- CKB
+    A --- CKB
+    B --- CKB
+
+    classDef ui fill:#9dc4f5,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
+    classDef api fill:#c8ebcf,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
+    classDef node fill:#fbe74e,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
+    classDef chain fill:#ffcadc,stroke:#0f0f0f,stroke-width:2px,color:#0f0f0f
+    class UI ui
+    class API api
+    class F,A,B node
+    class CKB chain

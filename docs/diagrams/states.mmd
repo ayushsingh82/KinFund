@@ -1,0 +1,15 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Open: pot created
+    Open --> Released: goal reached in time
+    Open --> Refunded: deadline passes
+    Open --> Refunded: organiser cancels
+    Released --> [*]
+    Refunded --> [*]
+
+    classDef open fill:#fbe74e,stroke:#0f0f0f,color:#0f0f0f
+    classDef done fill:#05c92f,stroke:#0f0f0f,color:#0f0f0f
+    classDef back fill:#ffcadc,stroke:#0f0f0f,color:#0f0f0f
+    class Open open
+    class Released done
+    class Refunded back
