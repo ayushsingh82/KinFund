@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { Coin } from "@/components/Coin";
+import { LiveStats } from "@/components/LiveStats";
 import "./landing.css";
 
 const PLEDGES = [
@@ -15,6 +16,12 @@ const STEPS = [
   { n: "3", tone: "pink", title: "All or nothing", text: "Goal met: every held payment is released. Goal missed: every one goes back." },
 ];
 
+const WHY = [
+  { tone: "mint", title: "Held, not taken", text: "A Fiber hold invoice locks each payment on its way. It settles only when the goal is met." },
+  { tone: "blue", title: "Pay in what you hold", text: "CKB and stable tokens fill the same pot. Each arrives as the token that was sent." },
+  { tone: "pink", title: "Everyone can see", text: "Each pot shows who chipped in, how much, and whether it was sent or returned." },
+];
+
 const USES = ["School fees", "Medical bills", "Roof repairs", "Wedding costs", "A parent's rent", "Festival gifts", "Funeral costs", "A new phone for Grandma"];
 
 export default function Landing() {
@@ -25,7 +32,12 @@ export default function Landing() {
           <img src="/logo.svg" alt="" width={36} height={36} />
           Kinfund
         </Link>
-        <Link className="btn ink" href="/dashboard">Open the app</Link>
+        <nav>
+          <a href="#how">How it works</a>
+          <a href="#why">Why Fiber</a>
+          <a href="#try">Try it</a>
+          <Link className="btn ink" href="/dashboard">Open the app</Link>
+        </nav>
       </header>
 
       <section className="lead">
@@ -55,6 +67,8 @@ export default function Landing() {
         </div>
       </section>
 
+      <LiveStats />
+
       <section id="how">
         <h2>How it works</h2>
         <div className="steps">
@@ -68,28 +82,57 @@ export default function Landing() {
         </div>
       </section>
 
+      <section id="why">
+        <h2>Why it runs on Fiber</h2>
+        <div className="steps">
+          {WHY.map((w) => (
+            <article key={w.title} className={w.tone}>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="uses">
         <h2>What families pool for</h2>
         <ul>{USES.map((u) => <li key={u}>{u}</li>)}</ul>
       </section>
 
-      <section className="honest">
+      <section id="try" className="cta">
         <div>
-          <h2>What this demo does, and does not</h2>
-          <p>Better to know before you try it.</p>
+          <h2>Try it on testnet</h2>
+          <p>Open a pot, get a real Fiber invoice and watch the pot fill.</p>
         </div>
-        <ul>
-          <li><b>Testnet only.</b> No real money is involved.</li>
-          <li><b>You trust the app.</b> It holds the key that releases or returns each payment.</li>
-          <li><b>No swapping.</b> Each token arrives as the token that was sent.</li>
-          <li><b>Demo rates.</b> Dollar values are fixed examples, not market prices.</li>
-          <li><b>Short pots.</b> A pot stays open for two hours at most.</li>
-        </ul>
+        <div className="lead-actions">
+          <Link className="btn green" href="/new">Start a pot</Link>
+          <Link href="/guide">Read the steps →</Link>
+        </div>
       </section>
 
       <footer>
-        <span>Kinfund · built on Fiber Network, CKB testnet</span>
-        <Link href="/dashboard">Open the app →</Link>
+        <div className="foot-brand">
+          <b><img src="/logo.svg" alt="" width={28} height={28} />Kinfund</b>
+          <p>Family chip-in for one bill back home. All in, or all back.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <Link href="/dashboard">Dashboard</Link>
+          <Link href="/new">New pot</Link>
+          <Link href="/activity">Activity</Link>
+          <Link href="/channels">Channels</Link>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <Link href="/guide">How it works</Link>
+          <a href="https://youtu.be/aj9T-f7pM8Q">Demo video</a>
+          <a href="https://github.com/ayushsingh82/KinFund">GitHub</a>
+          <a href="https://www.fiber.world">Fiber Network</a>
+        </div>
+        <div className="foot-base">
+          <span>© 2026 Kinfund · MIT License</span>
+          <span>Built on Fiber Network · CKB testnet</span>
+        </div>
       </footer>
     </div>
   );
